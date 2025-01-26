@@ -12,25 +12,13 @@ This tool is part of a larger project or library and offers flexible options for
 
 To use `nifti2png`, ensure that you have the required dependencies installed. Follow these steps to set up the environment:
 
-1. **Install Dependencies:**
+1. **Install Python**
 
-   - Install Python (>= 3.7).
-   - Use pip or conda to install the required libraries:
-     ```bash
-     pip install nibabel numpy dipy fury argparse
-     ```
+Ensure that Python is installed on your system. We recommend using a virtual environment such as `uv` or `conda`. Then, install the package using:
 
-2. **Clone the Repository:** Clone the repository containing the `nifti2png` script:
-
-   ```bash
-   git clone <repository-url>
-   cd <repository-folder>
-   ```
-
-3. **Run the Script:**
-
-   - Navigate to the folder containing the script and execute `nifti2png` directly via Python.
-
+```bash
+pip install git+https://github.com/MASILab/open_dive
+```
 ---
 
 ### **Usage Instructions**
@@ -42,18 +30,26 @@ The `nifti2png` utility provides an easy-to-use command-line interface. Below ar
 ```bash
 python nifti2png.py [NIfTI file path] [OPTIONS]
 ```
+# Command-line Arguments for `plot_nifti`
 
-| Option               | Description                                                                       |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `nifti_path`         | (Required) Path to the NIfTI file to be visualized.                               |
-| `-s, --slice`        | Slice to plot or `"m"` for the middle slice. Default is `"m"`.                    |
-| `-o, --orientation`  | Slice orientation: `"axial"`, `"sagittal"`, or `"coronal"`. Default is `"axial"`. |
-| `--size`             | Output resolution in pixels. Default: `(600, 400)`.                               |
-| `--save_path`        | Path to save the resulting PNG file.                                              |
-| `--interactive`      | Enable interactive display.                                                       |
-| `--value_range`      | Set the intensity value range (e.g., `--value_range 0 1000`).                     |
-| `--interpolation`    | Set interpolation: `"nearest"` or `"linear"`. Default is `"nearest"`.             |
-| `--not_radiological` | Plot with the right-hand side of the image on the subject’s right.                |
+| **Argument**               | **Type**      | **Default**         | **Description**                                                                                       |
+|-----------------------------|---------------|---------------------|-------------------------------------------------------------------------------------------------------|
+| `nifti_path`               | `Path`        | Required            | Path to the NIFTI file to plot.                                                                      |
+| `-s`, `--slice`            | `int` or `str`| `"m"`               | Slice index (integer) or `"m"` for the middle slice.                                                 |
+| `-o`, `--orientation`      | `str`         | `"axial"`           | Orientation of the slice. Can be `"axial"`, `"sagittal"`, or `"coronal"`.                            |
+| `--size`                   | `tuple`       | `(600, 400)`        | Size of the window in pixels (width, height).                                                        |
+| `--save_path`              | `str`         | `None`              | Optional path to save the plot.                                                                      |
+| `--interactive`            | `flag`        | `False`             | Whether to interactively show the scene.                                                            |
+| `--value_range`            | `int, int`    | `None`              | Optional value range for the slicer. Default is the min/max of the image.                            |
+| `--volume_idx`             | `int`         | `None`              | Index of the volume to display if the image is 4D.                                                   |
+| `--interpolation`          | `str`         | `"nearest"`         | Interpolation method to use. Options: `"nearest"`, `"linear"`.                                       |
+| `--scalar_colorbar`        | `flag`        | `False`             | Whether to show a scalar colorbar. Default is `False`.                                               |
+| `--tractography`           | `Path`        | `None`              | Optional tractogram(s) to plot with slices. Accepts one or more files.                               |
+| `--tractography_values`    | list of `float`       | `None`              | Values for coloring each tractogram. Must match the number of tractography files.                    |
+| `--tractography_cmap`      | `str`         | `"plasma"` or `"Set1"` | Matplotlib colormap to use for tractography. Default is `"plasma"` if values provided, otherwise `"Set1"`. |
+| `--tractography_cmap_range`| `float, float`| `0, 1`              | Optional range for the colormap. Default is `0` to `1`.                                              |
+| `--tractography_colorbar`  | `flag`        | `False`             | Whether to show a colorbar for tractography values. Default is `False`.                              |
+
 
 #### **Example Commands**
 
@@ -75,25 +71,11 @@ python nifti2png.py [NIfTI file path] [OPTIONS]
    python nifti2png.py my_image.nii.gz --size 800 600 --value_range 0 1500
    ```
 
-4. **Generate Images in Neurological View:**
+4. **Show tractography on a colormap**
 
    ```bash
-   python nifti2png.py my_image.nii.gz --not_radiological
+   python nifti2png.py my_image.nii.gz --tractography my_tractogram1.trk my_tractogram2.trk --tractography_values -0.5 0.7 --tractography_cmap_range -1 1 --tractography_cmap plasma
    ```
-
----
-
-### **Output Examples**
-
-1. **Interactive View**:
-
-   - When using the `--interactive` flag, the tool opens a visualization window to explore slices dynamically.
-
-2. **Saved Images**:
-
-   - PNG files containing axial, sagittal, or coronal slices can be generated with optional value range and resolution customizations. Example:
-
-
 
 ---
 
@@ -105,12 +87,12 @@ python nifti2png.py [NIfTI file path] [OPTIONS]
 | --------------------------- | --------------------------------------------------- | ---------------------------------------------------- |
 | `FileNotFoundError`         | Input NIfTI file path is incorrect or file missing. | Ensure the file exists and the path is correct.      |
 | `ImportError`               | Required libraries are not installed.               | Install dependencies using pip.                      |
-| Image is not displayed      | Missing display capability in the environment.      | Use a system with GUI support or save the output.    |
+| Image is not displayed      | Missing display capability in the environment.      | Use a system with GUI support or save the output. Make sure you use the `--interactive` flag.    |
 | `ValueError: Invalid range` | Incorrect `--value_range` arguments.                | Ensure range is within the NIfTI’s intensity values. |
 
 #### **Getting Help**
 
-If issues persist, refer to the project documentation or raise a ticket on the project’s GitHub page.
+If issues persist, refer to the project documentation or open an issue on the project’s GitHub page.
 
 ---
 
