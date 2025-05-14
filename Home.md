@@ -34,7 +34,7 @@ python nifti2png.py [NIfTI file path] [OPTIONS]
 
 | **Argument**               | **Type**      | **Default**         | **Description**                                                                                       |
 |-----------------------------|---------------|---------------------|-------------------------------------------------------------------------------------------------------|
-| `nifti_path`               | `Path`        | Required            | Path to the NIFTI file to plot.                                                                      |
+| `-n`, `--nifti_path`               | `Path`        | `None`              | Path to the NIFTI file to plot.                                                                      |
 | `-s`, `--slice`            | `int` or `str`| `"m"`               | Slice index (integer) or `"m"` for the middle slice.                                                 |
 | `-o`, `--orientation`      | `str`         | `"axial"`           | Orientation of the slice. Can be `"axial"`, `"sagittal"`, or `"coronal"`.                            |
 | `--size`                   | `tuple`       | `(600, 400)`        | Size of the window in pixels (width, height).                                                        |
@@ -44,38 +44,55 @@ python nifti2png.py [NIfTI file path] [OPTIONS]
 | `--volume_idx`             | `int`         | `None`              | Index of the volume to display if the image is 4D.                                                   |
 | `--interpolation`          | `str`         | `"nearest"`         | Interpolation method to use. Options: `"nearest"`, `"linear"`.                                       |
 | `--scalar_colorbar`        | `flag`        | `False`             | Whether to show a scalar colorbar. Default is `False`.                                               |
-| `--tractography`           | `Path`        | `None`              | Optional tractogram(s) to plot with slices. Accepts one or more files.                               |
+| `--tractography`           | list of `Path`        | `None`              | Optional tractogram(s) to plot with slices. Accepts one or more files.                               |
 | `--tractography_values`    | list of `float`       | `None`              | Values for coloring each tractogram. Must match the number of tractography files.                    |
 | `--tractography_cmap`      | `str`         | `"plasma"` or `"Set1"` | Matplotlib colormap to use for tractography. Default is `"plasma"` if values provided, otherwise `"Set1"`. |
 | `--tractography_cmap_range`| `float, float`| `0, 1`              | Optional range for the colormap. Default is `0` to `1`.                                              |
 | `--tractography_colorbar`  | `flag`        | `False`             | Whether to show a colorbar for tractography values. Default is `False`.                              |
+| `--tensor_image`  | `Path`        | `None`             | Path to tensor image, format is Dipy convention with Dxx, Dxy, Dyy, Dxz, Dyz, Dzz. Requires `--nifti_path`.|
+| `--odf_image`  | `Path`        | `None`             | Path to orientation distribution function represented as spherical harmonics. Requires `--nifti_path`.|
+| `--sh_basis`  | `descoteaux07` or `tournier07`        | `descoteaux07`             | Spherical harmonic basis for `--odf_image`. See [https://docs.dipy.org/stable/theory/sh_basis.html](https://docs.dipy.org/stable/theory/sh_basis.html) for more information.|
+| `--scale`  | `float`      | `1`             | Scale of tensor glyphs or ODF glyphs. Default is `1`. |
+| `--glass_brain`  | `Path`     | `None`    | Path to binary mask to generate a clear glass brain overlay.|
+| `--az`, `--azimuth`  | `float`     | `None`    | Azimuthal angle of view in degrees. |
+| `--el`, `--elevation`  | `float`     | `None`    | Elevation angle of view in degrees. |
 
 
 #### **Example Commands**
 
-1. **Visualize the Middle Axial Slice Interactively:**
+1. **View and save coronal slice to a file:**
 
    ```bash
-   python nifti2png.py my_image.nii.gz --interactive
+   nifti2png -n t1.nii.gz -s 50 -o coronal --save_path slice_50_coronal.png --interactive
    ```
 
-2. **Save a Coronal Slice to a File:**
+![Coronal slice of a T1-weighted MRI](https://github.com/user-attachments/assets/b1259858-a2fa-4b6c-950b-fc7b360a7339)
+
+
+2. **Customize size and intensity range with colorbar:**
 
    ```bash
-   python nifti2png.py my_image.nii.gz -s 50 -o coronal --save_path slice_50_coronal.png
+   nifti2png -n dwi.nii.gz --size 800 600 --value_range 0 1500 --scalar_colorbar --volume_idx 1 --interactive
    ```
 
-3. **Customize Resolution and Intensity Range:**
+![Axial slice of diffusion MRI with a colorbar](https://github.com/user-attachments/assets/65e3e0bb-2cd5-435e-bbd7-9ca8dbc5b0b1)
+
+3. **Show tractography on a colormap**
 
    ```bash
-   python nifti2png.py my_image.nii.gz --size 800 600 --value_range 0 1500
+   nifti2png -n fa.nii.gz --tractography my_tractogram1.trk my_tractogram2.trk --tractography_values -0.5 0.7 --tractography_cmap_range -1 1 --tractography_cmap plasma --interactive
    ```
 
-4. **Show tractography on a colormap**
+![Axial slice of fractional anisotropy with two tractograms](https://github.com/user-attachments/assets/da300f5e-5148-4fef-befb-85920d03b6cd)
+
+
+4. **Show tensors and a glass brain**
 
    ```bash
-   python nifti2png.py my_image.nii.gz --tractography my_tractogram1.trk my_tractogram2.trk --tractography_values -0.5 0.7 --tractography_cmap_range -1 1 --tractography_cmap plasma
+   nifti2png -n dwi.nii.gz --volume_idx 0 --tensor tensor.nii.gz --glass_brain mask.nii.gz -o sagittal --az 45 --el 60 -scale 2 --interactive
    ```
+
+![Sagittal slice of diffusion MRI with tensors overlaid and a glass brain](https://github.com/user-attachments/assets/ab2d56f3-ccd1-4bef-804f-63345fb8bab4)
 
 ---
 
