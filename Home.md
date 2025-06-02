@@ -17,7 +17,7 @@ To use `open-dive`, ensure that you have the required dependencies installed. Fo
 Ensure that Python is installed on your system. We recommend using a virtual environment such as `uv` or `conda`. Then, install the package using:
 
 ```bash
-pip install git+https://github.com/MASILab/open_dive
+pip install open-dive
 ```
 ---
 
