@@ -50,7 +50,7 @@ open-dive -n [NIfTI file path] [OPTIONS]
 | `--tractography_values` | list of float | None | Values for coloring each tractogram (must match number of tractography files) |
 | `--tractography_cmap` | str | `"plasma"` (if values provided) / `"Set1"` | Colormap for tractography |
 | `--tractography_cmap_range` | two floats | `(0, 1)` | Range for tractography colormap |
-| `--tractography_opacity` | float | `0.6` | Opacity of tractography (range `(0, 1]`) |
+| `--tractography_opacity` | list of float | [`0.6`] | Opacity of tractograms (range `(0, 1]`) |
 | `--tractography_colorbar` | flag | `False` | Show tractography colorbar |
 
 ### Diffusion glyph options
