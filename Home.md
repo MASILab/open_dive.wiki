@@ -48,8 +48,9 @@ open-dive -n [NIfTI file path] [OPTIONS]
 |----------|------|---------|-------------|
 | `--tractography_path` | list of str | None | Tractogram(s) to plot (.trk or .tck) |
 | `--tractography_values` | list of float | None | Values for coloring each tractogram (must match number of tractography files) |
-| `--tractography_cmap` | str | `"plasma"` (if values provided) / `"Set1"` | Colormap for tractography |
+| `--tractography_cmap` | str | `"plasma"` (if values provided) / `"Set1"` | Colormap for tractography. Use `"rgb_standard"` or `"boys_standard"` to color by orientation of streamlines. |
 | `--tractography_cmap_range` | two floats | `(0, 1)` | Range for tractography colormap |
+| `--tractography_color_by_endpoints` | flag | `False` | If using `"rgb_standard"`/`"boys_standard"` colormaps, will only color by direction of difference between streamline endpoints. |
 | `--tractography_opacity` | list of float | [`0.6`] | Opacity of tractograms (range `(0, 1]`) |
 | `--tractography_colorbar` | flag | `False` | Show tractography colorbar |
 
@@ -67,6 +68,7 @@ open-dive -n [NIfTI file path] [OPTIONS]
 | Argument | Type | Default | Description |
 |----------|------|---------|-------------|
 | `--size` | two ints | `(600, 400)` | Window size in pixels |
+| `--zoom` | float | `1` | Zoom value (must be positive, zoom in if > 1, zoom out if < 1) |
 | `--save_path` | str (path) | None | Output path to save image |
 | `--headless` | flag | `False` | Run without displaying interactive window |
 | `--azimuth`, `--az` | float | None | Azimuth angle for the camera view |
